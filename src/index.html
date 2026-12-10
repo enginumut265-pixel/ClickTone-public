@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self';"
+    >
+    <title>ClickTone</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand-mark" aria-hidden="true">C</div>
+        <div>
+          <p class="eyebrow">MASAÜSTÜ SESLERİ</p>
+          <h1>ClickTone</h1>
+        </div>
+        <span class="version">BETA</span>
+      </header>
+
+      <section class="intro">
+        <h2>Her dokunuşa bir ses.</h2>
+        <p>Fare tıklamalarına ve klavye vuruşlarına dijital sesler ekle.</p>
+      </section>
+
+      <section class="sound-list" aria-label="Ses ayarları">
+        <article class="sound-card">
+          <div class="sound-icon click-icon" aria-hidden="true">⌁</div>
+          <div class="sound-info">
+            <h3>Fare tıklaması</h3>
+            <p>Örnek fare klik sesi</p>
+          </div>
+          <button id="preview-click" class="preview-button" type="button">Dene</button>
+          <label class="switch" aria-label="Fare tıklama sesini aç">
+            <input id="click-enabled" type="checkbox" checked>
+            <span class="switch-track"></span>
+          </label>
+        </article>
+
+        <article class="sound-card">
+          <div class="sound-icon key-icon" aria-hidden="true">⌨</div>
+          <div class="sound-info">
+            <h3>Klavye vuruşu</h3>
+            <p>Örnek ses · kısa tuş vuruşu</p>
+          </div>
+          <button id="preview-key" class="preview-button" type="button">Dene</button>
+          <label class="switch" aria-label="Klavye sesini aç">
+            <input id="key-enabled" type="checkbox" checked>
+            <span class="switch-track"></span>
+          </label>
+        </article>
+      </section>
+
+      <section class="volume-card">
+        <div class="volume-heading">
+          <label for="volume">Ses seviyesi</label>
+          <output id="volume-value" for="volume">45%</output>
+        </div>
+        <input id="volume" type="range" min="0" max="100" value="45">
+        <div class="range-labels"><span>Sessiz</span><span>Yüksek</span></div>
+        <div class="output-setting">
+          <label for="audio-output">Ses çıkışı</label>
+          <select id="audio-output" aria-describedby="output-status">
+            <option value="default">Sistem varsayılanı</option>
+          </select>
+          <p id="output-status" class="setting-note" role="status" aria-live="polite">
+            Uygulama seviyesi ayrı ayarlanır; sistem sessizi yine geçerlidir.
+          </p>
+        </div>
+      </section>
+
+      <button id="listen-button" class="listen-button" type="button">
+        <span class="button-indicator" aria-hidden="true"></span>
+        <span id="button-label">Dinlemeyi başlat</span>
+      </button>
+
+      <p id="status" class="status" role="status" aria-live="polite">
+        Kapalı · Pencereyi kapatsan da ClickTone çalışır
+      </p>
+
+      <footer>
+        <span class="privacy-icon" aria-hidden="true">◈</span>
+        Kapatma düğmesi uygulamayı tepside gizler.
+      </footer>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>

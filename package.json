@@ -1,0 +1,40 @@
+{
+  "name": "clicktone",
+  "version": "0.2.0",
+  "description": "macOS ve Windows için dijital tıklama ve klavye sesleri",
+  "main": "src/main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win --x64"
+  },
+  "dependencies": {
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.clicktone.desktop",
+    "productName": "ClickTone",
+    "npmRebuild": false,
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "icon": "branding/clicktone.icns",
+      "category": "public.app-category.utilities",
+      "target": "dmg"
+    },
+    "win": {
+      "icon": "branding/clicktone.ico",
+      "target": "nsis"
+    }
+  },
+  "allowScripts": {
+    "uiohook-napi@1.5.5": true
+  }
+}
