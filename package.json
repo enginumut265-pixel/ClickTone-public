@@ -1,6 +1,6 @@
 {
   "name": "clicktone",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "macOS ve Windows için dijital tıklama ve klavye sesleri",
   "main": "src/main.cjs",
   "private": true,

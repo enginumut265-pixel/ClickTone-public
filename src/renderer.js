@@ -15,6 +15,7 @@ let audioContext
 let selectedOutput = 'default'
 const soundBuffers = new Map()
 const soundBufferPromises = new Map()
+const VOLUME_MULTIPLIER = 2
 
 const savedVolume = Number(localStorage.getItem('clicktone-volume'))
 if (Number.isFinite(savedVolume) && savedVolume >= 0 && savedVolume <= 100) {
@@ -82,7 +83,7 @@ function playSample(soundName, duration, gainScale) {
   const playDuration = Math.min(duration, buffer.duration)
   const source = context.createBufferSource()
   const gain = context.createGain()
-  const peak = (Number(volumeControl.value) / 100) * gainScale
+  const peak = (Number(volumeControl.value) / 100) * gainScale * VOLUME_MULTIPLIER
 
   source.buffer = buffer
   gain.gain.setValueAtTime(Math.max(peak, 0.0001), now)
